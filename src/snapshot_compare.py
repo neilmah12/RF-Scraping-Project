@@ -17,6 +17,10 @@ Usage (Colab or local):
   # Exact supply/promo/rent history from the full snapshots store.
   trend_chart("rf_data/snapshots.parquet", "rf_data/charts/trends.png")
 
+  # City scope (2026-12-03, Neil): every function defaults to city="Edmonton",
+  # so suburbs never leak into Edmonton numbers. For a suburb pass its name,
+  # e.g. compare(..., city="Sherwood Park"); city=None is the whole metro file.
+
 Notes:
   * Rent changes use a CLEAN COHORT: listing present in both snapshots, rent
     confidence direct/certain in both, same beds_lo. Blended/inferred ranges
@@ -34,16 +38,31 @@ CLEAN_TIERS = ["direct", "certain"]
 PROMO_CODES = ["promo_rent_special", "promo_other", "promo_move_in_gift"]
 
 
-def _df(source):
+DEFAULT_CITY = "Edmonton"
+
+
+def _df(source, city=None):
+    """Load a snapshots store. city filters on the map.json `city` column:
+    a name ("Edmonton"), a list of names, or None for the whole file.
+    Every public function defaults to DEFAULT_CITY so suburbs (St. Albert,
+    Sherwood Park, Stony Plain, ...) never leak into Edmonton statistics.
+    Pass city="Sherwood Park" (or a list) to look at a suburb, city=None for all."""
     if isinstance(source, pd.DataFrame):
-        return source.copy()
-    if str(source).endswith(".parquet"):
-        return pd.read_parquet(source)
-    return pd.read_csv(source, dtype={"snapshot_date": str})
+        df = source.copy()
+    elif str(source).endswith(".parquet"):
+        df = pd.read_parquet(source)
+    else:
+        df = pd.read_csv(source, dtype={"snapshot_date": str})
+    if city is not None:
+        names = [city] if isinstance(city, str) else list(city)
+        df = df[df["city"].isin(names)].copy()
+        if df.empty:
+            raise ValueError(f"no rows for city={city!r}")
+    return df
 
 
-def load_snapshot(source, date=None):
-    df = _df(source)
+def load_snapshot(source, date=None, city=DEFAULT_CITY):
+    df = _df(source, city)
     df["snapshot_date"] = df["snapshot_date"].astype(str)
     date = date or df["snapshot_date"].max()
     out = df[df["snapshot_date"] == date].drop_duplicates("listing_id").copy()
@@ -58,9 +77,9 @@ def _tally(g, col="dlo"):
 
 
 def compare(old_source, new_source, old_date=None, new_date=None, out_dir=None,
-            min_group=8, verbose=True):
-    o = load_snapshot(old_source, old_date)
-    n = load_snapshot(new_source, new_date)
+            min_group=8, verbose=True, city=DEFAULT_CITY):
+    o = load_snapshot(old_source, old_date, city)
+    n = load_snapshot(new_source, new_date, city)
     io, i_n = set(o.listing_id), set(n.listing_id)
     p = o.merge(n, on="listing_id", suffixes=("_o", "_n"))
     p["dlo"] = p.price_lo_n - p.price_lo_o
@@ -110,8 +129,8 @@ def compare(old_source, new_source, old_date=None, new_date=None, out_dir=None,
         comp[name] = {"n": len(d), "promo_share": round(d.has_promo.fillna(False).astype(bool).mean(), 3),
                       **{f"med_{b}br": d[d.beds_lo == b].price_lo.median() for b in (1, 2, 3)}}
     res["composition"] = pd.DataFrame(comp).T
-    src = _df(old_source) if old_source is new_source else pd.concat([_df(old_source), _df(new_source)])
-    camp = campaign_posters(src)
+    src = _df(old_source, city) if old_source is new_source else pd.concat([_df(old_source, city), _df(new_source, city)])
+    camp = campaign_posters(src, city=None)
     res["campaign_posters"] = camp
     skip = set(camp.user_id) if len(camp) else set()
     def share(d):
@@ -139,11 +158,11 @@ def compare(old_source, new_source, old_date=None, new_date=None, out_dir=None,
     return res
 
 
-def supply_series(snapshots_source):
+def supply_series(snapshots_source, city=DEFAULT_CITY):
     """Exact per-snapshot supply from the full snapshots store: active listings
     (property rows), suite types, new (id not in the prior snapshot, so returning
     ids count as new), dropped (prior ids absent now) and churn %."""
-    df = _df(snapshots_source)
+    df = _df(snapshots_source, city)
     df["snapshot_date"] = df["snapshot_date"].astype(str)
     rows, prev_ids = [], None
     for d, g in sorted(df.groupby("snapshot_date")):
@@ -158,12 +177,12 @@ def supply_series(snapshots_source):
 
 
 def campaign_posters(snapshots_source, codes=("promo_rent_special", "promo_other"),
-                     min_listings=15, swing=0.5):
+                     min_listings=15, swing=0.5, city=DEFAULT_CITY):
     """Posters whose share of listings carrying a promo code jumps/falls by >= swing
     between consecutive snapshots (with >= min_listings live in both). One landlord
     switching a campaign on or off for its whole portfolio can move the market-wide
     share by several points (poster 651, Oct 2026: 0 -> 76 rent specials -> 0)."""
-    df = _df(snapshots_source)
+    df = _df(snapshots_source, city)
     df["snapshot_date"] = df["snapshot_date"].astype(str)
     out = []
     for code in codes:
@@ -179,11 +198,11 @@ def campaign_posters(snapshots_source, codes=("promo_rent_special", "promo_other
     return pd.DataFrame(out)
 
 
-def snapshot_stats(source, exclude_posters=None):
+def snapshot_stats(source, exclude_posters=None, city=DEFAULT_CITY):
     """Per-snapshot promo share and median asking rent by beds. Needs FULL snapshots
     (snapshots.csv); on a master file only the newest date is meaningful.
     exclude_posters: iterable of user_ids to drop (see campaign_posters)."""
-    df = _df(source)
+    df = _df(source, city)
     if exclude_posters is not None and len(list(exclude_posters)):
         df = df[~df["user_id"].isin(list(exclude_posters))]
     rows = []
@@ -198,7 +217,7 @@ def snapshot_stats(source, exclude_posters=None):
     return pd.DataFrame(rows)
 
 
-def trend_chart(snapshots_source, out_png):
+def trend_chart(snapshots_source, out_png, city=DEFAULT_CITY):
     """4-panel small-multiples PNG, one y-axis per panel (no dual axes).
 
     snapshots_source: snapshots.parquet/.csv path or DataFrame (full history).
@@ -209,11 +228,11 @@ def trend_chart(snapshots_source, out_png):
 
     BLUE, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"   # validated slots 1-3
     INK, MUTED, GRID, SURF = "#0b0b0b", "#52514e", "#e3e2de", "#fcfcfb"
-    sup = supply_series(snapshots_source).dropna(subset=['new'])
-    sup0 = supply_series(snapshots_source)
-    st = snapshot_stats(snapshots_source)
-    camp = campaign_posters(snapshots_source)
-    st_adj = snapshot_stats(snapshots_source, exclude_posters=camp.user_id.unique() if len(camp) else None)
+    sup = supply_series(snapshots_source, city).dropna(subset=['new'])
+    sup0 = supply_series(snapshots_source, city)
+    st = snapshot_stats(snapshots_source, city=city)
+    camp = campaign_posters(snapshots_source, city=city)
+    st_adj = snapshot_stats(snapshots_source, exclude_posters=camp.user_id.unique() if len(camp) else None, city=city)
     xs = lambda ds: [pd.to_datetime(d) for d in ds]
 
     fig, axes = plt.subplots(2, 2, figsize=(12, 8), facecolor=SURF)
