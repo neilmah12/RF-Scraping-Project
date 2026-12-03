@@ -11,3 +11,5 @@ data/inventory/*
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+data/rf_data_calgary/*
+!data/rf_data_calgary/.gitkeep
