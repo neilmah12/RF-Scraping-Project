@@ -1,0 +1,14 @@
+project,address,neighbourhood,rf_accepted,rf_review,rf_posters,inventory_name,inventory_year,inventory_units,result
+Southern Village,2125 Casselman Link SW,Heritage Valley,1,0,310442,Southern Village Rental Community,2023.0,72.0,matched
+Chappelle Villas,1234 Chappelle Boulevard SW,Chappelle,2,0,310485,,,,matched
+1250 Podersky Wynd,1250 Podersky Wynd SW,Chappelle,1,0,1626783,Heritage Valley Heights Townhomes,2023.0,128.0,matched
+Rowan,585 Chappelle Drive SW,Chappelle,1,0,1506175,,,,matched
+VUE at Creekwood East,5250 Chappelle Road SW,Chappelle,2,0,"1741309,253213",,,,matched
+Chappelle 134,5275 Chappelle Red SW,Chappelle,1,0,1218659,,,,matched
+VUE at Creekwood West,5250 Chappelle Road SW,Chappelle,2,0,"1741309,253213",,,,matched
+Chalmers Way Towns,2035 Chalmers Way SW,Chappelle,1,0,330416,,2024.0,128.0,matched
+Mann Avenue at Parkside,2010 163 Street SW,Glenridding,1,0,2352997,,2022.0,25.0,matched
+Glenridding Ravine,2610 159 Street SW,Glenridding,1,0,330416,,,,matched
+VUE at Jagare Ridge,1215 Rabbit Hill Road SW,Glenridding,1,2,1741309,Vue at Jagare Ridge,2024.0,165.0,matched
+Callaghan Landing 2,1776 Cunningham Way SW,Allard,1,1,253422,Callaghan Landing II,2012.0,67.0,matched
+Daniels Way Townhomes,704 Daniels Way SW,Desrochers,1,1,276402,,,,matched

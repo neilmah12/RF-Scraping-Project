@@ -1,0 +1,17 @@
+zonda_no,project,address,neighbourhood,total_units,lease_start,leased_up,months_on_mkt,monthly_absorp,first_occupancy,avg_sf,avg_net_rent,avg_net_psf,avail_units,current_psf,in_scope,scope_note
+1,Southern Village,2125 Casselman Link SW,Heritage Valley,52,2017-01-01,2017-07-18,6,8.7,2017-01-01,1371,1536,1.12,1,1.15,Y,
+2,Chappelle Villas,1234 Chappelle Boulevard SW,Chappelle,96,2020-05-01,2021-05-01,12,8.0,2020-05-01,1534,1595,1.04,1,1.28,Y,
+3,1250 Podersky Wynd,1250 Podersky Wynd SW,Chappelle,128,2023-11-01,2024-09-30,10,12.8,2023-11-01,1208,2247,1.86,1,1.47,Y,
+4,Rowan,585 Chappelle Drive SW,Chappelle,70,2026-05-01,2026-12-04,7,10.0,2026-05-01,1449,2116,1.46,3,1.31,Y,
+5,VUE at Creekwood East,5250 Chappelle Road SW,Chappelle,77,2023-05-18,2023-08-31,3,25.7,2023-07-01,1475,1873,1.27,7,1.40,Y,
+6,Chappelle 134,5275 Chappelle Red SW,Chappelle,134,2024-04-01,2025-06-05,14,9.6,2024-04-01,1052,1746,1.66,1,1.35,Y,
+7,VUE at Creekwood West,5250 Chappelle Road SW,Chappelle,60,2022-11-01,2023-05-31,6,10.0,2022-11-01,1475,1873,1.27,7,1.40,Y,
+8,Chalmers Way Towns,2035 Chalmers Way SW,Chappelle,128,2024-02-01,2024-12-17,10,12.8,2024-02-01,1462,2003,1.37,3,1.26,Y,
+9,Edgeway,1103 51 Ave NW,Jasper Place,112,2016-09-07,2017-08-10,11,10.2,2016-11-01,1147,1675,1.46,88,2.79,N,non-SW (Neil 2026-12-04)
+10,Mann Avenue at Parkside,2010 163 Street SW,Glenridding,120,2026-05-01,2026-09-11,4,30.0,2026-05-01,1056,1500,1.42,2,1.42,Y,
+11,Glenridding Ravine,2610 159 Street SW,Glenridding,92,2025-05-26,2026-06-22,13,7.1,2025-05-26,1469,2071,1.41,2,1.39,Y,
+12,VUE at Jagare Ridge,1215 Rabbit Hill Road SW,Glenridding,165,2024-08-01,2025-09-03,13,12.7,2024-09-01,1426,2125,1.49,12,1.40,Y,
+13,Callaghan Landing 2,1776 Cunningham Way SW,Allard,67,2015-06-01,2016-06-01,12,5.6,2015-06-01,1255,1594,1.27,4,1.66,Y,
+14,Guardian Villas,2020 Guardian Road NW,Granville,186,2022-11-01,2023-12-01,13,14.3,2022-11-01,1619,1910,1.18,1,1.29,N,non-SW (Neil 2026-12-04)
+15,Daniels Way Townhomes,704 Daniels Way SW,Desrochers,46,2024-08-01,2025-09-16,13,3.5,2024-08-01,1215,1774,1.46,2,1.45,Y,
+16,Hampton Heights Townhomes,1631 Hammond Crescent NW,The Hamptons,32,2020-09-01,2021-05-31,8,4.0,2020-09-01,1673,1924,1.15,1,1.21,N,non-SW (Neil 2026-12-04)
