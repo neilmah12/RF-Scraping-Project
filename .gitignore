@@ -13,3 +13,8 @@ __pycache__/
 .ipynb_checkpoints/
 data/rf_data_calgary/*
 !data/rf_data_calgary/.gitkeep
+
+# One-off Chappelle survey deliverables (call sheets, map CSVs), not part of the workflow
+data/surveys/2026-12_chappelle_townhomes/Chappelle_Call_Sheet_*.xlsx
+data/surveys/2026-12_chappelle_townhomes/chappelle_map_*.csv
+data/surveys/2026-12_chappelle_townhomes/SW_Edmonton_Townhome_Call_List_RF_check.xlsx
